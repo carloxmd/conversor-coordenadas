@@ -6,14 +6,6 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(3vw,12px)}
-header.top{border-bottom:1px solid var(--line);padding:14px 0}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
-.brand i{display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;font-style:normal;font-size:14px}
-.tag{font-size:12px;background:var(--sage);border-radius:4px;padding:2px 6px;font-weight:400;color:var(--muted)}
-h1{font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:500;margin:22px 0 6px}
-h1 em{font-family:Georgia,serif;font-weight:400}
-.lead{color:var(--muted);max-width:70ch;margin:0 0 16px;font-size:14px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 button{font:14px Arial,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 button.ghost{background:transparent;color:var(--ink)}
@@ -56,11 +48,12 @@ details.blk>summary::before{content:'▸ '}details.blk[open]>summary::before{con
 details.blk[open]>summary{border-radius:11px 11px 0 0}
 details.blk{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 14px}
 .doc{padding:6px 16px 12px;font-size:14px}.doc li{margin:4px 0}
-footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0 32px;color:var(--muted);font-size:12.5px}
-footer b{color:var(--ink)}
 [hidden]{display:none!important}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.rgt{border-left:0;border-top:1px solid var(--line)}.row,.row.w{grid-template-columns:minmax(0,1fr) 10em 2.4em}.p7{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .arch{border:1px solid var(--line);border-radius:8px;background:var(--sage);padding:10px 12px;margin:0 0 8px;display:grid;gap:6px}
 .arch button{justify-self:start;min-height:34px}
 .avisos li.ok{border-color:var(--ok)}
 #panLote.arrastre section.blk{outline:3px dashed var(--ink);outline-offset:-6px}
+
+.leyenda{margin:0 0 12px}
+.mc-foot{margin-top:40px}
