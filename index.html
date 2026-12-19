@@ -5,13 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>coord · Conversor de coordenadas UTM y geográficas</title>
 <meta name="description" content="Conversor de coordenadas UTM y geográficas en WGS84 y PSAD56 para el Perú (zonas 17S, 18S y 19S), punto a punto o por archivo (CSV, GeoJSON, SHP, GPKG), con exportación CSV, KML, GeoJSON, SHP y GPKG y ficha PDF.">
-<link rel="stylesheet" href="css/estilos.css?v=1.1">
+<link rel="stylesheet" href="https://carloxmd.github.io/marca/marca.css?v=1">
+<link rel="stylesheet" href="css/estilos.css?v=1.2">
 </head>
 <body>
-<header class="top"><div class="wrap brand"><i>⊕</i>coord. <span class="tag">v1.1</span></div></header>
-<div class="wrap">
-<h1>Conversor de coordenadas <em>UTM ⇄ geográficas</em></h1>
-<p class="lead">WGS84 y PSAD56 en las zonas 17S, 18S y 19S del Perú. Cada punto se muestra en los dos datums y en los dos sistemas. Celdas azules = datos; resaltado = el dato de entrada.</p>
+<header class="mc-bar">
+  <div class="mc-wrap">
+    <a class="mc-brand" href="./" aria-label="coord., inicio">
+      <span class="mc-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 3v18M3 12h18"/></svg>
+      </span>
+      <span class="mc-name">coord.</span>
+      <span class="mc-ver">v1.1</span>
+    </a>
+    <a class="mc-back" href="https://carloxmd.github.io/">
+      <span aria-hidden="true">←</span>
+      <span class="mc-long">Todas las herramientas</span><span class="mc-short">Inicio</span>
+    </a>
+  </div>
+</header>
+
+<main class="mc-wrap">
+<section class="mc-hero">
+  <p class="mc-eyebrow">Georreferenciación / Cartografía / Perú</p>
+  <h1 class="mc-title">Del PSAD56 al <em>WGS84</em>.</h1>
+  <p class="mc-lead">Convierte coordenadas UTM y geográficas entre WGS84 y PSAD56 en las zonas 17S, 18S y 19S del Perú.<br>Cada punto se muestra en los dos datums y en los dos sistemas; también convierte lotes y capas completas.</p>
+</section>
+<p class="sub leyenda">Celdas azules = datos; resaltado = el dato de entrada.</p>
 
 <div class="tabs" role="tablist">
   <button type="button" role="tab" id="tabPunto" aria-selected="true" aria-controls="panPunto">Un punto</button>
@@ -120,8 +140,19 @@
   <li>Fuera de su zona natural (zona extendida) la deformación UTM crece; la herramienta avisa cuando el punto está a más de 3.5° del meridiano central.</li>
 </ul></div></details>
 
-<footer><b>Aplicativo desarrollado por MSc. Arq. Carlos Morales Dávila.</b> Resultados orientativos: verifica las coordenadas oficiales con la fuente que corresponda (SUNARP, IGN, INGEMMET o el levantamiento de campo). Licencia MIT.</footer>
-</div>
+</main>
+
+<footer class="mc-foot">
+  <div class="mc-wrap">
+    <p class="mc-foot-id"><b>coord.</b> <span>Del PSAD56 al WGS84.</span></p>
+    <p>Resultados orientativos: verifica las coordenadas oficiales con la fuente que corresponda (SUNARP, IGN, INGEMMET o el levantamiento de campo). Licencia MIT.</p>
+    <p class="mc-foot-meta">
+      <span>MSc. Arq. Carlos Morales Dávila</span>
+      <a href="https://github.com/carloxmd/conversor-coordenadas">Código en GitHub</a>
+      <a href="https://carloxmd.github.io/">Todas las herramientas</a>
+    </p>
+  </div>
+</footer>
 <script src="data/datums.js?v=1.1"></script>
 <script src="js/motor.js?v=1.1"></script>
 <script src="js/zip.js?v=1.1"></script>
