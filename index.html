@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coord · Conversor de coordenadas UTM y geográficas</title>
+<meta name="description" content="Conversor de coordenadas UTM y geográficas en WGS84 y PSAD56 para el Perú (zonas 17S, 18S y 19S), punto a punto o por archivo (CSV, GeoJSON, SHP, GPKG), con exportación CSV, KML, GeoJSON, SHP y GPKG y ficha PDF.">
+<link rel="stylesheet" href="css/estilos.css?v=1.1">
+</head>
+<body>
+<header class="top"><div class="wrap brand"><i>⊕</i>coord. <span class="tag">v1.1</span></div></header>
+<div class="wrap">
+<h1>Conversor de coordenadas <em>UTM ⇄ geográficas</em></h1>
+<p class="lead">WGS84 y PSAD56 en las zonas 17S, 18S y 19S del Perú. Cada punto se muestra en los dos datums y en los dos sistemas. Celdas azules = datos; resaltado = el dato de entrada.</p>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabPunto" aria-selected="true" aria-controls="panPunto">Un punto</button>
+  <button type="button" role="tab" id="tabLote" aria-selected="false" aria-controls="panLote">Lote o archivo</button>
+</div>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+<section class="blk"><h2>Entrada y parámetros</h2><div class="two"><div class="lft">
+  <div class="row w"><span>Sistema de entrada</span><select id="sis"><option value="utm">UTM (Este, Norte)</option><option value="geo">Geográficas (latitud, longitud)</option></select><em></em></div>
+  <div class="row w"><span>Datum de entrada</span><select id="dat"><option value="WGS84">WGS84 (≈ SIRGAS)</option><option value="PSAD56">PSAD56</option></select><em></em></div>
+  <div class="row w" id="rZona"><span>Zona UTM de entrada</span><select id="zona"><option value="17">17 S</option><option value="18" selected>18 S</option><option value="19">19 S</option></select><em></em></div>
+  <div class="row w"><span>Zona UTM de salida</span><select id="zsal"><option value="">Automática</option><option value="17">17 S</option><option value="18">18 S</option><option value="19">19 S</option></select><em></em></div>
+  <p class="sub" id="zsalNota">Automática: con UTM de entrada se mantiene su zona; con geográficas se usa la zona natural del punto.</p>
+  <label class="chk" id="rAsumir"><input type="checkbox" id="asumir" checked>Asumir sur y oeste cuando no se indique el hemisferio</label>
+</div><div class="rgt">
+  <div class="row w"><span>Transformación PSAD56 → WGS84</span><select id="trf"><option value="EPSG:1208">EPSG:1208 (3 parámetros)</option><option value="pers">Parámetros personalizados</option></select><em></em></div>
+  <p class="sub" id="trfNota">EPSG:1208, Perú continental: dX −279, dY +175, dZ −379 m. Exactitud ±6, 8 y 12 m por eje (≈ 16 m).</p>
+  <div id="pers" hidden>
+    <div class="p7">
+      <label>dX (m)<input id="tx" type="number" step="any" value="-279"></label>
+      <label>dY (m)<input id="ty" type="number" step="any" value="175"></label>
+      <label>dZ (m)<input id="tz" type="number" step="any" value="-379"></label>
+      <label>Escala (ppm)<input id="ds" type="number" step="any" value="0"></label>
+      <label>rX (″)<input id="rx" type="number" step="any" value="0"></label>
+      <label>rY (″)<input id="ry" type="number" step="any" value="0"></label>
+      <label>rZ (″)<input id="rz" type="number" step="any" value="0"></label>
+      <label>Convención<select id="conv"><option value="vector">Vector de posición (EPSG 9606)</option><option value="marco">Marco de coordenadas (EPSG 9607)</option></select></label>
+    </div>
+    <div class="row w"><span>Fuente de los parámetros</span><input id="fuente" type="text" placeholder="p. ej. levantamiento GNSS, 2026"><em></em></div>
+  </div>
+  <div class="row w"><span>Decimales UTM</span><select id="dUtm"><option>2</option><option selected>3</option></select><em>m</em></div>
+  <div class="row w"><span>Decimales de segundo (GMS)</span><select id="dSeg"><option>2</option><option selected>3</option><option>4</option></select><em>″</em></div>
+  <div class="row w"><span>Decimales de grado</span><select id="dGeo"><option>6</option><option>7</option><option selected>8</option></select><em>°</em></div>
+</div></div></section>
+</form>
+
+<div id="panPunto" role="tabpanel" aria-labelledby="tabPunto">
+<section class="blk"><h2>Conversión de un punto</h2><div class="two"><div class="lft">
+  <div id="inUtm">
+    <div class="row w"><span>Este (E)</span><input id="E" type="text" inputmode="decimal" placeholder="279180.450"><em>m</em></div>
+    <div class="row w"><span>Norte (N)</span><input id="N" type="text" inputmode="decimal" placeholder="8667941.467"><em>m</em></div>
+  </div>
+  <div id="inGeo" hidden>
+    <div class="row w"><span>Latitud</span><input id="lat" type="text" placeholder="12°02'44.6&quot;S o -12.0457"><em></em></div>
+    <div class="row w"><span>Longitud</span><input id="lon" type="text" placeholder="77°01'49.7&quot;W o -77.0305"><em></em></div>
+    <p class="sub">Acepta grados decimales o GMS: 12°02'44.6"S · 12 02 44.6 S · -12.04572. Oeste: W u O.</p>
+  </div>
+  <div class="row w"><span>Punto / referencia</span><input id="ref" type="text" placeholder="p. ej. Vértice A, expediente 123-2026"><em></em></div>
+  <div class="acc"><button type="button" class="ghost" id="bEj">Cargar ejemplo</button><button type="button" class="ghost" id="bClr">Limpiar</button></div>
+</div><div class="rgt">
+  <div id="res"><p class="sub">Ingresa las coordenadas para ver el resultado.</p></div>
+  <ul class="avisos" id="avisos"></ul>
+  <div class="acc" id="accPunto" hidden>
+    <button type="button" id="bPdf">Ficha PDF</button>
+    <button type="button" class="ghost" id="bCopy">Copiar resultado</button>
+    <a class="btn" id="aMapa" target="_blank" rel="noopener">Ver en Google Maps</a>
+    <span id="copyMsg" class="sub" style="align-self:center;margin:0"></span>
+  </div>
+</div></div></section>
+</div>
+
+<div id="panLote" role="tabpanel" aria-labelledby="tabLote" hidden>
+<section class="blk"><h2>Conversión por lote o archivo</h2><div class="two"><div class="lft">
+  <p class="sub" id="loteAyuda"></p>
+  <div id="archivoInfo" class="arch" hidden>
+    <div><b id="archNombre"></b><br><span class="sub" id="archResumen"></span></div>
+    <div class="row w" id="rCapa" hidden><span>Capa del GeoPackage</span><select id="selCapa"></select><em></em></div>
+    <div class="row w"><span>Campo que identifica cada entidad</span><select id="selId"></select><em></em></div>
+    <button type="button" class="ghost" id="bQuitar">Quitar archivo</button>
+  </div>
+  <ul class="avisos" id="detNota"></ul>
+  <textarea id="txtLote" spellcheck="false" placeholder="Pega aquí los puntos, una fila por punto, o arrastra un archivo"></textarea>
+  <div class="acc">
+    <label class="btn" style="cursor:pointer">Cargar archivo<input type="file" id="archivo" multiple accept=".csv,.txt,.tsv,.geojson,.json,.shp,.shx,.dbf,.prj,.cpg,.zip,.gpkg" hidden></label>
+    <button type="button" class="ghost" id="bEjLote">Cargar ejemplo</button>
+    <button type="button" class="ghost" id="bClrLote">Limpiar</button>
+  </div>
+  <p class="sub">Shapefile: selecciona juntos el .shp, .dbf, .prj y .cpg, o sube el .zip. GeoPackage: se lee la capa elegida.</p>
+</div><div class="rgt">
+  <div class="row w"><span>Sistema de salida</span><select id="sSis"><option value="utm">UTM</option><option value="geo">Geográficas</option></select><em></em></div>
+  <div class="row w"><span>Datum de salida</span><select id="sDat"><option value="WGS84">WGS84</option><option value="PSAD56">PSAD56</option></select><em></em></div>
+  <div class="row w"><span>Nombre del lote</span><input id="nomLote" type="text" placeholder="p. ej. Linderos predio X"><em></em></div>
+  <div class="acc"><button type="button" id="bConv">Convertir</button></div>
+  <div class="row w" style="margin-top:10px"><span>Guardar como</span><select id="fmt">
+    <option value="csv">CSV (Excel)</option><option value="kml">KML (Google Earth, WGS84)</option><option value="geojson">GeoJSON</option><option value="shp">Shapefile (.zip)</option><option value="gpkg">GeoPackage (.gpkg)</option></select><em></em></div>
+  <div class="row w" id="rFmt"><span>Formato geográfico del CSV</span><select id="sFmt"><option value="gms">GMS</option><option value="dec">Grados decimales</option></select><em></em></div>
+  <div class="row w" id="rSep"><span>Separador del CSV</span><select id="sSep"><option value=",">Coma ( , )</option><option value=";">Punto y coma ( ; )</option></select><em></em></div>
+  <div class="acc">
+    <button type="button" class="ghost" id="bDesc" disabled>Descargar</button>
+    <button type="button" class="ghost" id="bPdfLote" disabled>Ficha PDF</button>
+  </div>
+  <p class="sub" id="loteMsg"></p>
+</div></div>
+<div style="padding:0 14px 14px"><div class="tabla-lote" id="tablaLote" hidden></div><ul class="avisos" id="errLote"></ul></div>
+</section>
+</div>
+
+<details class="blk"><summary>Exactitud, fuentes y limitaciones</summary><div class="doc">
+<ul>
+  <li><b>UTM ⇄ geográficas en un mismo datum:</b> transversa de Mercator con las series de Krüger de orden 6 (Karney, 2011). Error menor a 1 mm dentro de la zona; validado contra PROJ en 18 puntos del Perú.</li>
+  <li><b>PSAD56 ⇄ WGS84:</b> por defecto, <a href="https://epsg.io/1208" target="_blank" rel="noopener">EPSG:1208</a> (traslación geocéntrica de 3 parámetros, DMA TR8350.2, 1987, derivada en 6 estaciones). Exactitud declarada ±6, 8 y 12 m por eje, unos 16 m en total. Corrige el desplazamiento de unos cientos de metros entre datums, pero <b>no sirve para precisión catastral o registral</b>.</li>
+  <li>Para mayor exactitud usa <b>parámetros personalizados</b> (3 o 7) obtenidos de puntos comunes en ambos datums en la zona de trabajo, o los parámetros zonales de INGEMMET para catastro minero (DS 051-99-EM, DS 001-2002-EM, DS 025-2016-EM).</li>
+  <li>El sistema oficial del Perú es SIRGAS / REGGEN (RJ 079-2006-IGN-OAJ-DGC). Para fines prácticos, WGS84 y SIRGAS coinciden al nivel del decímetro.</li>
+  <li><b>Archivos:</b> el datum y la zona se toman del .prj (shapefile), del campo crs (GeoJSON) o del EPSG del GeoPackage. Un CSV no trae esa información: confírmala. Los vértices de líneas y polígonos se convierten uno a uno y se conservan los atributos; se añaden los campos CRS_ORIG y TRANSF (y las coordenadas, en capas de puntos). El KML siempre se guarda en WGS84 geográficas, como exige Google Earth.</li>
+  <li>La conversión es 2D: no transforma alturas ni ondulación del geoide. Por eso una ida y vuelta entre datums puede diferir unos milímetros.</li>
+  <li>Fuera de su zona natural (zona extendida) la deformación UTM crece; la herramienta avisa cuando el punto está a más de 3.5° del meridiano central.</li>
+</ul></div></details>
+
+<footer><b>Aplicativo desarrollado por MSc. Arq. Carlos Morales Dávila.</b> Resultados orientativos: verifica las coordenadas oficiales con la fuente que corresponda (SUNARP, IGN, INGEMMET o el levantamiento de campo). Licencia MIT.</footer>
+</div>
+<script src="data/datums.js?v=1.1"></script>
+<script src="js/motor.js?v=1.1"></script>
+<script src="js/zip.js?v=1.1"></script>
+<script src="js/crs.js?v=1.1"></script>
+<script src="js/lectores.js?v=1.1"></script>
+<script src="js/capas.js?v=1.1"></script>
+<script src="js/vendor/jspdf-4.2.1.umd.min.js"></script>
+<script src="js/ficha.js?v=1.1"></script>
+<script src="js/ui.js?v=1.1"></script>
+</body>
+</html>
